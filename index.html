@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="dorama-tmdb-worker" content="">
-  <meta name="theme-color" content="#f5faff">
+  <meta name="theme-color" content="#081522">
   <meta name="description" content="Descobre, organiza e acompanha as melhores séries da Coreia do Sul, China, Japão e Tailândia.">
   <title>DORAMA+ — Histórias que ficam contigo</title>
   <style>
@@ -46,6 +46,107 @@
       .cast-list{scroll-snap-type:x mandatory;padding-bottom:10px}
       .cast-person{scroll-snap-align:start}
     }
+    :root{color-scheme:dark;--ink:#eef5ff;--muted:#a6bad1;--blue:#a8d7ff;--blue-deep:#79bdf5;--sky:#142b45;--line:#29415c;--paper:#102238;--bg:#081522;--shadow:0 18px 48px #020a13a6;--surface-raised:#142b45}
+    body{background:radial-gradient(ellipse at 50% -18%,#183754 0,transparent 42%),var(--bg);color:var(--ink)}
+    .topbar{background:#091725ed;border-color:#263e58}
+    .links{color:#b4c6da}.links a:hover,.links a.active{color:var(--blue)}
+    .quick-search,.field{background:#102238;border-color:#2b4662;color:var(--ink)}
+    .quick-search::placeholder,.field::placeholder{color:#8ea7c1}
+    .quick-search:focus,.field:focus{border-color:#75b9f1;box-shadow:0 0 0 3px #75b9f126}
+    .menu-button{background:#102238;border-color:#2b4662;color:var(--ink)}
+    .avatar-small,.avatar-large{background:linear-gradient(140deg,#9bd0fb,#d2eaff);color:#16304a}
+    .section h2,.page-title h1,.detail h1,.detail h2,.profile-card h2{color:#f2f7ff}
+    .section-head p,.page-title p,.detail-alt,.detail-copy,.detail-facts{color:var(--muted)}
+    .text-link{color:var(--blue)}
+    .poster{background:linear-gradient(145deg,#173550,#0c1b2b);box-shadow:0 10px 24px #020a1380}
+    .poster img{transition:filter .25s,transform .35s}
+    .card:hover .poster img{filter:brightness(1.06)}
+    .rating-badge{background:#0b1928e8;border:1px solid #ffffff20;color:#d9ecff;padding:4px 7px;font-size:10px;line-height:1.2}
+    .card-title{color:#f0f6ff;line-height:1.35}.card-sub{color:#a6bad1}
+    .empty,.notice,.loading,.panel,.profile-card{background:#102238;border-color:#263e58;color:var(--muted);box-shadow:0 12px 34px #020a1352}
+    .notice{background:#10283e;border-color:#294b69;color:#c1d9ee}
+    .error-box{background:#301e25;border-color:#68404a;color:#ffc4c4}
+    .btn{background:var(--blue);color:#0a1a2a;box-shadow:0 8px 18px #3b8bc82b}
+    .btn:hover{background:#c1e3ff;color:#081522}
+    .btn.secondary{background:#1b3854;color:#c0e1ff}
+    .btn.outline{background:#102238;border-color:#334d68;color:#c0d0e2}
+    .btn.danger{background:#3b222b;color:#ffc2cb}
+    .hero .btn.secondary{background:#ffffff18;color:#f3f8ff;border-color:#ffffff48}
+    .detail-poster{box-shadow:0 18px 42px #020a137a}
+    .detail-backdrop{background:#142b45}
+    .pill{background:#183754;color:#b8ddff}
+    .cast-person img{background:#142b45}
+    .formbox label{color:#c4d6e8}
+    .activity{border-color:#263e58;color:#b4c6da}
+    .country-tabs a,.mobile-nav a{background:#102238;border-color:#29415c;color:#c1d1e2}
+    .country-tabs a:hover,.mobile-nav a:hover,.mobile-nav a.active{background:#193b5a;color:#c7e5ff}
+    footer{border-color:#263e58;color:#849bb4}
+    .rating-input{color:#ffd27b}
+    .rating-input button{min-width:40px;min-height:44px}
+    .poster-preview{display:block;width:100%;padding:0;border:0;text-align:inherit;color:inherit;cursor:zoom-in}
+    .poster-preview:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+    .poster-dialog{position:relative;width:min(88vw,420px);max-width:88vw;max-height:88dvh;padding:14px;border:1px solid #42627f;border-radius:20px;background:#0d1d2e;color:#eef5ff;box-shadow:0 24px 80px #000b}
+    .poster-dialog::backdrop{background:#020914d9;backdrop-filter:blur(5px)}
+    .poster-dialog img{display:block;width:auto;max-width:100%;height:auto;max-height:72dvh;margin:0 auto;border-radius:12px;object-fit:contain}
+    .poster-dialog p{margin:12px 42px 2px 2px;font-size:14px;font-weight:750;line-height:1.4}
+    .poster-close{position:absolute;z-index:1;top:20px;right:20px;width:40px;height:40px;border:1px solid #ffffff38;border-radius:50%;background:#081522d9;color:#fff;font-size:24px;line-height:1}
+    @media(max-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.section{margin:30px 0}}
+    @media(max-width:560px){
+      .wrap{width:calc(100% - 32px)}
+      .nav{height:60px;gap:8px}
+      .brand{font-size:19px;letter-spacing:-1px}
+      .nav-tools{gap:6px}
+      .quick-search{width:clamp(96px,31vw,140px);padding:9px 10px;font-size:12px}
+      .avatar-small{width:34px;height:34px}
+      .menu-button{width:40px;height:40px;padding:0}
+      .mobile-nav.open{gap:8px;padding:0 0 12px}
+      .mobile-nav a{padding:10px 5px}
+      .hero{min-height:370px;height:auto;margin:14px 0 29px;border:1px solid #ffffff14}
+      .hero-content{padding:30px 21px}
+      .hero h1{font-size:clamp(30px,9vw,38px)}
+      .hero p{font-size:14px;line-height:1.65}
+      .hero-meta{font-size:12px}
+      .hero-actions{gap:8px}
+      .hero-actions .btn{padding:11px 12px;font-size:12px}
+      .section{margin:27px 0}
+      .section-head{align-items:center;gap:8px;margin-bottom:13px}
+      .section h2{font-size:18px;letter-spacing:-.4px}
+      .section-head p{font-size:11px;line-height:1.45}
+      .text-link{font-size:11px;white-space:nowrap}
+      .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 11px}
+      .poster{aspect-ratio:2/2.92;border-radius:13px}
+      .rating-badge{left:6px;top:6px;padding:4px 6px;font-size:10px}
+      .card-title{display:-webkit-box;min-height:2.55em;margin:8px 0 3px;overflow:hidden;white-space:normal;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-size:13px;line-height:1.3}
+      .card-sub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px}
+      .page-title{padding:27px 0 15px}
+      .page-title h1{font-size:30px}
+      .page-title p{font-size:13px;line-height:1.55}
+      .toolbar{gap:9px;margin:10px 0 18px}
+      .filters{gap:8px;margin-bottom:16px}
+      .field{padding:11px 12px}
+      .btn{padding:11px 14px}
+      .detail{grid-template-columns:minmax(0,1fr);gap:17px;padding:22px 0}
+      .detail-poster{width:min(54%,210px);border-radius:16px}
+      .detail-backdrop{height:145px;margin-bottom:16px;border-radius:14px}
+      .detail h1{font-size:32px}
+      .detail-alt{font-size:13px}
+      .detail-facts{gap:9px 14px;font-size:12px}
+      .detail-copy{font-size:14px;line-height:1.7}
+      .detail h2{font-size:18px;margin:23px 0 10px}
+      .cast-list{gap:10px}
+      .cast-person{min-width:92px;max-width:92px}
+      .cast-person img{width:92px;height:116px}
+      .profile-card,.panel{padding:18px;border-radius:17px}
+      .profile-card{gap:14px}
+      .avatar-large{width:70px;height:70px;font-size:26px}
+      .stats{gap:15px 20px}
+      .stats strong{font-size:19px}
+      .form-actions .btn{flex:1 1 auto}
+      .activity{line-height:1.55}
+      footer{margin-top:42px;padding:22px 0 28px}
+      .footer-row{line-height:1.55}
+    }
+    @media(max-width:360px){.nav{gap:6px}.brand{font-size:17px}.nav-tools{gap:5px}.quick-search{width:clamp(88px,29vw,104px)}.avatar-small{width:30px;height:30px}.menu-button{width:38px;height:38px}.hero-content{padding-inline:18px}.hero-actions .btn{font-size:11px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
   </style>
 </head>
@@ -62,6 +163,11 @@
       <a href="?page=inicio">Início</a><a href="?page=explorar">Explorar</a><a href="?page=pesquisa">Pesquisa</a><a href="?page=favoritos">Favoritos</a><a href="?page=concluidos">Concluídos</a><a href="?page=perfil">Perfil</a><a href="?page=definicoes">Definições</a>
     </nav>
   </header>
+  <dialog class="poster-dialog" id="posterDialog" aria-label="Cartaz ampliado">
+    <button class="poster-close" id="posterClose" type="button" aria-label="Fechar cartaz">×</button>
+    <img id="posterDialogImage" alt="">
+    <p id="posterDialogTitle"></p>
+  </dialog>
   <main class="wrap" id="app" tabindex="-1"><div class="loading">A preparar o teu universo de histórias...</div></main>
   <footer><div class="wrap footer-row"><div class="tmdb-note">Este produto utiliza a API do TMDB, mas não é aprovado nem certificado pelo TMDB. Cartazes e metadados são fornecidos pelo TMDB.</div><span>DORAMA+ · Feito para fãs de histórias.</span></div></footer>
   <script>
@@ -95,7 +201,7 @@
     function title(item){return item.name||item.original_name||item.title||item.original_title||'Título desconhecido'}
     function originalTitle(item){return item.original_name||item.original_title||''}
     function year(item){return (item.first_air_date||item.release_date||'').slice(0,4)||'—'}
-    function card(item){const poster=image(item.poster_path,'w342');const genres=(item.genre_ids||[]).map(id=>state.genres?.[id]).filter(Boolean).slice(0,1).join('');return `<article class="card"><a href="?show=${encodeURIComponent(item.id)}" aria-label="Ver ficha de ${esc(title(item))}"><div class="poster">${poster?`<img loading="lazy" src="${esc(poster)}" alt="Cartaz de ${esc(title(item))}">`:'<div class="poster-placeholder">✧</div>'}<span class="rating-badge">★ ${Number(item.vote_average||0).toFixed(1)}</span></div><h3 class="card-title">${esc(title(item))}</h3><div class="card-sub">${esc(countryName(item)||year(item))}${genres?` · ${esc(genres)}`:''}</div></a></article>`}
+    function card(item){const poster=image(item.poster_path,'w342'),largePoster=image(item.poster_path,'w780');const genres=(item.genre_ids||[]).map(id=>state.genres?.[id]).filter(Boolean).slice(0,1).join('');return `<article class="card"><button type="button" class="poster poster-preview" data-poster-src="${esc(largePoster)}" data-poster-title="${esc(title(item))}" aria-label="Ampliar cartaz de ${esc(title(item))}">${poster?`<img loading="lazy" src="${esc(poster)}" alt="">`:'<div class="poster-placeholder">✧</div>'}<span class="rating-badge">★ ${Number(item.vote_average||0).toFixed(1)}</span></button><a href="?show=${encodeURIComponent(item.id)}" aria-label="Ver ficha de ${esc(title(item))}"><h3 class="card-title">${esc(title(item))}</h3><div class="card-sub">${esc(countryName(item)||year(item))}${genres?` · ${esc(genres)}`:''}</div></a></article>`}
     function section(name,description,items,href='?page=explorar'){const scoped=(items||[]).filter(item=>item.origin_country?.some(code=>COUNTRIES.some(country=>country.code===code)));return `<section class="section"><div class="section-head"><div><h2>${esc(name)}</h2><p>${esc(description)}</p></div><a class="text-link" href="${href}">Ver tudo →</a></div>${scoped.length?`<div class="grid">${scoped.map(card).join('')}</div>`:'<div class="empty">Ainda não há títulos para mostrar.</div>'}</section>`}
     function updateAvatar(){const p=store.get('profile',profileDefault()),avatar=safeImage(p.avatar);$('#navAvatar').innerHTML=avatar?`<img src="${esc(avatar)}" alt="">`:esc((p.name||'D').slice(0,1).toUpperCase())}
     function markNav(page){document.querySelectorAll('[data-nav]').forEach(link=>link.classList.toggle('active',link.dataset.nav===page))}
@@ -189,7 +295,7 @@
       $('#clearData').onclick=()=>{if(!confirm('Apagar perfil, ligação ao Worker, listas, avaliações e histórico deste navegador? Esta ação não pode ser desfeita.'))return;['workerUrl','profile','favs','done','ratings','activity','items','preferences'].forEach(store.remove);setRoute('?page=inicio')};
     }
     async function render(){updateAvatar();const page=currentPage(),params=new URLSearchParams(location.search),show=params.get('show');markNav(page);$('#mobileNav').classList.remove('open');$('#menuToggle').setAttribute('aria-expanded','false');if(show)return detail(show);if(page==='inicio')return home();if(page==='explorar')return explore();if(page==='pesquisa')return searchPage(params.get('q')||'');if(page==='favoritos'||page==='concluidos')return personalList(page==='favoritos'?'favs':'done');if(page==='perfil')return profile();if(page==='editar-perfil')return editProfile();if(page==='definicoes')return settings();return home()}
-    $('#quickSearchForm').onsubmit=event=>{event.preventDefault();const q=$('#quickSearch').value.trim();if(q)setRoute(`?page=pesquisa&q=${encodeURIComponent(q)}`)};$('#menuToggle').onclick=()=>{const nav=$('#mobileNav'),open=nav.classList.toggle('open');$('#menuToggle').setAttribute('aria-expanded',String(open))};document.addEventListener('click',event=>{const link=event.target.closest('a[href^="?"]');if(!link||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;const destination=new URL(link.href);if(destination.origin!==location.origin)return;event.preventDefault();history.pushState({},'',destination.pathname+destination.search);render();window.scrollTo({top:0,behavior:'auto'})});window.addEventListener('popstate',render);window.addEventListener('storage',event=>{if(event.key?.startsWith('dp_')){updateAvatar();render()}});const syncViewport=()=>document.documentElement.style.setProperty('--viewport-height',`${window.visualViewport?.height||window.innerHeight}px`);syncViewport();window.visualViewport?.addEventListener('resize',syncViewport);render();
+    $('#quickSearchForm').onsubmit=event=>{event.preventDefault();const q=$('#quickSearch').value.trim();if(q)setRoute(`?page=pesquisa&q=${encodeURIComponent(q)}`)};$('#menuToggle').onclick=()=>{const nav=$('#mobileNav'),open=nav.classList.toggle('open');$('#menuToggle').setAttribute('aria-expanded',String(open))};document.addEventListener('click',event=>{const preview=event.target.closest('.poster-preview');if(preview){const dialog=$('#posterDialog'),image=$('#posterDialogImage');image.src=preview.dataset.posterSrc;image.alt=`Cartaz de ${preview.dataset.posterTitle}`;$('#posterDialogTitle').textContent=preview.dataset.posterTitle;dialog.showModal();return}if(event.target===$('#posterDialog'))$('#posterDialog').close();const link=event.target.closest('a[href^="?"]');if(!link||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;const destination=new URL(link.href);if(destination.origin!==location.origin)return;event.preventDefault();history.pushState({},'',destination.pathname+destination.search);render();window.scrollTo({top:0,behavior:'auto'})});$('#posterClose').onclick=()=>$('#posterDialog').close();window.addEventListener('popstate',render);window.addEventListener('storage',event=>{if(event.key?.startsWith('dp_')){updateAvatar();render()}});const syncViewport=()=>document.documentElement.style.setProperty('--viewport-height',`${window.visualViewport?.height||window.innerHeight}px`);syncViewport();window.visualViewport?.addEventListener('resize',syncViewport);render();
   })();
   </script>
 </body>
