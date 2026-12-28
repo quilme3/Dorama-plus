@@ -1,0 +1,6 @@
+name = "dorama-plus-api"
+main = "worker.js"
+compatibility_date = "2026-12-28"
+
+[vars]
+ALLOWED_ORIGINS = "https://quilme3.github.io"
