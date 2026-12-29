@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="dorama-tmdb-worker" content="https://dorama-api.mateuslambo16.workers.dev">
-  <meta name="theme-color" content="#081522">
+  <meta name="theme-color" content="#f3eadc">
   <meta name="description" content="Descobre, organiza e acompanha as melhores séries da Coreia do Sul, China, Japão e Tailândia.">
   <title>DORAMA+ — Histórias que ficam contigo</title>
   <style>
@@ -148,6 +148,75 @@
     }
     @media(max-width:360px){.nav{gap:6px}.brand{font-size:17px}.nav-tools{gap:5px}.quick-search{width:clamp(88px,29vw,104px)}.avatar-small{width:30px;height:30px}.menu-button{width:38px;height:38px}.hero-content{padding-inline:18px}.hero-actions .btn{font-size:11px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+    :root{color-scheme:light;--ink:#202326;--muted:#72777c;--blue:#087df0;--blue-deep:#0868ca;--sky:#e5f2ff;--line:#ffffffa8;--paper:#f8f3ec;--bg:#f3eadc;--shadow:0 12px 30px #6556401c;--surface-raised:#f8f3ec}
+    body{background:#f3eadc;color:var(--ink);padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+    .wrap{width:min(1240px,calc(100% - 40px))}
+    .topbar{background:#f3eadcd9;border-color:#fff9;box-shadow:0 5px 22px #54452a0b}
+    @supports(backdrop-filter:blur(1px)){.topbar{backdrop-filter:blur(18px) saturate(1.25)}}
+    .brand,.section h2,.page-title h1,.detail h1,.detail h2,.profile-card h2{color:#202326}
+    .links{color:#62686b}
+    .quick-search,.field,.menu-button{background:#ffffff73;border:1px solid #fff9;color:#202326;box-shadow:inset 0 1px #fff9,0 5px 15px #705c3c0c}
+    .quick-search::placeholder,.field::placeholder{color:#777b7d}
+    .quick-search:focus,.field:focus{border-color:#5ba8f1;box-shadow:0 0 0 3px #087df01c, inset 0 1px #fff}
+    .avatar-small,.avatar-large{background:linear-gradient(145deg,#d9ebf8b8,#fff9);color:#155c99;border:1px solid #fff}
+    .hero{min-height:440px;background:#d2c4ae;border:1px solid #ffffffa8;box-shadow:0 22px 48px #55452b28, inset 0 1px #fff9}
+    .hero:after{background:linear-gradient(90deg,#17232be8 0%,#17232bbd 48%,#17232b26 100%),linear-gradient(0deg,#17232b9c,transparent 58%)}
+    .hero:before,.panel:before,.profile-card:before,.empty:before,.notice:before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(145deg,#ffffff67 0%,#ffffff13 20%,transparent 42%);opacity:.8}
+    .hero-content{padding-top:64px}
+    .btn{background:linear-gradient(135deg,#168fff,#086bd4);box-shadow:0 7px 17px #087df036,inset 0 1px #ffffff5c}
+    .btn.secondary{background:#ffffff2e;color:#fff;border:1px solid #ffffff70;backdrop-filter:blur(8px)}
+    .btn.outline{background:#ffffff72;color:#31506d;border:1px solid #fff}
+    .section{margin:34px 0}
+    .section-head{align-items:center}
+    .grid{gap:15px}
+    .shelf .grid{display:flex;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:4px 3px 14px;scrollbar-width:thin}
+    .shelf .card{flex:0 0 clamp(126px,17vw,184px);scroll-snap-align:start}
+    .poster{border:1px solid #ffffffa8;box-shadow:0 12px 24px #55452b20,inset 0 1px #fff}
+    .poster-placeholder{background:linear-gradient(145deg,#e4d8c8,#f8f3ec)}
+    .rating-badge{background:#f7f2e7db;border:1px solid #fff;color:#202326;backdrop-filter:blur(8px)}
+    .card-title{color:#202326}.card-sub,.section-head p,.page-title p,.detail-alt,.detail-copy,.detail-facts{color:#666d71}
+    .empty,.notice,.loading,.panel,.profile-card{position:relative;overflow:hidden;background:#ffffff55;border:1px solid #ffffffc9;color:#555e63;box-shadow:0 12px 28px #65564013,inset 0 1px #fff}
+    .notice{background:#ffffff52;color:#4f5c64}
+    .error-box{background:#fff0ebd9;color:#874f41;border-color:#f5d9cd}
+    .panel,.profile-card{backdrop-filter:blur(12px) saturate(1.2)}
+    .pill,.country-tabs a,.mobile-nav a{background:#ffffff73;border:1px solid #ffffffad;color:#315f85;box-shadow:inset 0 1px #fff}
+    .detail-poster{box-shadow:0 18px 38px #53442c2b;border:1px solid #ffffffb8}
+    .detail-backdrop{background:#dfd3c3;border:1px solid #ffffffb8;box-shadow:0 9px 22px #53442c18}
+    .season-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:12px}
+    .season-card{display:flex;flex-direction:column;gap:7px;padding:12px}
+    .season-card img{width:100%;aspect-ratio:2/2.9;object-fit:cover;border-radius:10px}
+    .media-placeholder{display:grid;place-items:center;background:linear-gradient(145deg,#e4d8c8,#f8f3ec);color:#8292a0}
+    .detail-poster.media-placeholder{aspect-ratio:2/2.95}
+    .detail-backdrop.media-placeholder{height:230px}
+    .cast-person img{border:1px solid #ffffffb8;box-shadow:0 6px 16px #53442c18}
+    footer{border-color:#ffffffad;color:#72777c}
+    .mobile-bottom{display:none}
+    .poster-dialog{background:#f5eee4;color:#202326;border:1px solid #fff;box-shadow:0 24px 80px #493b2880}
+    .poster-dialog::backdrop{background:#352e25a6;backdrop-filter:blur(5px)}
+    .poster-close{background:#28313ad9}
+    .reveal{animation:rise-in .4s ease both}
+    @keyframes rise-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:760px){
+      .wrap{width:calc(100% - 32px)}
+      .nav{height:62px;gap:10px}
+      .links,.menu-button,.mobile-nav{display:none!important}
+      .quick-search{width:clamp(98px,34vw,150px);font-size:14px}
+      .nav-tools{gap:8px}
+      .hero{min-height:390px;margin:15px 0 26px}
+      .hero-content{padding:32px 22px}
+      .section{margin:26px 0}
+      .section-head{margin-bottom:11px}
+      .shelf .card{flex-basis:clamp(125px,37vw,160px)}
+      .mobile-bottom{position:fixed;z-index:30;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));padding:8px 5px;border:1px solid #ffffffdc;border-radius:22px;background:#f8f3ecbd;box-shadow:0 12px 34px #53442b30,inset 0 1px #fff;backdrop-filter:blur(18px) saturate(1.35)}
+      .mobile-bottom a{min-width:0;min-height:48px;display:grid;place-items:center;align-content:center;gap:2px;border-radius:15px;color:#686e72;font-size:10px;font-weight:750}
+      .mobile-bottom a span:first-child{font-size:18px;line-height:1.15}
+      .mobile-bottom a.active{background:#ffffffb8;color:#0874df;box-shadow:0 4px 12px #76613d16,inset 0 1px #fff}
+      body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+      .grid:not(.shelf .grid){grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 11px}
+    }
+    @media(max-width:360px){.wrap{width:calc(100% - 28px)}.brand{font-size:18px}.nav{gap:7px}.quick-search{width:clamp(92px,31vw,120px)}.hero-content{padding-inline:19px}}
+    @media(min-width:761px){.mobile-bottom{display:none}}
+    @supports not (backdrop-filter:blur(1px)){.topbar,.panel,.profile-card,.mobile-bottom,.rating-badge{background:#f8f3ecf2}}
   </style>
 </head>
 <body>
@@ -155,9 +224,9 @@
     <div class="wrap nav">
       <a class="brand" href="?page=inicio" aria-label="DORAMA+ início">DORAMA<b>+</b></a>
       <nav class="links" aria-label="Navegação principal">
-        <a href="?page=inicio" data-nav="inicio">Início</a><a href="?page=explorar" data-nav="explorar">Explorar</a><a href="?page=pesquisa" data-nav="pesquisa">Pesquisa</a><a href="?page=favoritos" data-nav="favoritos">Favoritos</a><a href="?page=concluidos" data-nav="concluidos">Concluídos</a>
+        <a href="?page=inicio" data-nav="inicio">Início</a><a href="?page=anime" data-nav="anime">Anime</a><a href="?page=filmes" data-nav="filmes">Filmes</a><a href="?page=doramas" data-nav="doramas">Doramas</a><a href="?page=pesquisa" data-nav="pesquisa">Pesquisa</a>
       </nav>
-      <div class="nav-tools"><form id="quickSearchForm" role="search"><input id="quickSearch" class="quick-search" placeholder="⌕  Pesquisar..." aria-label="Pesquisar doramas"></form><a class="avatar-small" id="navAvatar" href="?page=perfil" aria-label="O meu perfil">D</a><button class="menu-button" id="menuToggle" aria-label="Abrir navegação" aria-expanded="false">☰</button></div>
+      <div class="nav-tools"><form id="quickSearchForm" role="search"><input id="quickSearch" class="quick-search" placeholder="⌕  Pesquisar..." aria-label="Pesquisar animes, filmes e séries"></form><a class="avatar-small" id="navAvatar" href="?page=perfil" aria-label="O meu perfil">D</a><button class="menu-button" id="menuToggle" aria-label="Abrir navegação" aria-expanded="false">☰</button></div>
     </div>
     <nav class="wrap mobile-nav" id="mobileNav" aria-label="Navegação móvel">
       <a href="?page=inicio">Início</a><a href="?page=explorar">Explorar</a><a href="?page=pesquisa">Pesquisa</a><a href="?page=favoritos">Favoritos</a><a href="?page=concluidos">Concluídos</a><a href="?page=perfil">Perfil</a><a href="?page=definicoes">Definições</a>
@@ -168,6 +237,13 @@
     <img id="posterDialogImage" alt="">
     <p id="posterDialogTitle"></p>
   </dialog>
+  <nav class="mobile-bottom" aria-label="Navegação principal">
+    <a href="?page=inicio" data-nav="inicio"><span>⌂</span><span>Início</span></a>
+    <a href="?page=anime" data-nav="anime"><span>✦</span><span>Anime</span></a>
+    <a href="?page=filmes" data-nav="filmes"><span>▣</span><span>Filmes</span></a>
+    <a href="?page=doramas" data-nav="doramas"><span>♡</span><span>Doramas</span></a>
+    <a href="?page=perfil" data-nav="perfil"><span>◉</span><span>Perfil</span></a>
+  </nav>
   <main class="wrap" id="app" tabindex="-1"><div class="loading">A preparar o teu universo de histórias...</div></main>
   <footer><div class="wrap footer-row"><div class="tmdb-note">Este produto utiliza a API do TMDB, mas não é aprovado nem certificado pelo TMDB. Cartazes e metadados são fornecidos pelo TMDB.</div><span>DORAMA+ · Feito para fãs de histórias.</span></div></footer>
   <script>
@@ -177,7 +253,8 @@
     const COUNTRIES=[{code:'KR',name:'Coreia do Sul',native:'한국',flag:'🇰🇷'},{code:'CN',name:'China',native:'中国',flag:'🇨🇳'},{code:'JP',name:'Japão',native:'日本',flag:'🇯🇵'},{code:'TH',name:'Tailândia',native:'ประเทศไทย',flag:'🇹🇭'}];
     const LANGS=['pt-PT','en-US','ko-KR','ja-JP','zh-CN','th-TH'];
     const $=(selector,root=document)=>root.querySelector(selector);
-    const WORKER_URL='https://dorama-api.mateuslambo16.workers.dev';
+    const workerMeta=document.querySelector('meta[name="dorama-tmdb-worker"]')?.content||'https://dorama-api.mateuslambo16.workers.dev';
+    const WORKER_URL=/^https:\/\/[a-z0-9.-]+$/i.test(workerMeta.trim())?workerMeta.trim().replace(/\/+$/,''):'https://dorama-api.mateuslambo16.workers.dev';
     const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
     const safeImage=value=>typeof value==='string'&&/^https?:\/\//i.test(value)?value:'';
     const store={
@@ -185,7 +262,7 @@
       set(key,value){localStorage.setItem('dp_'+key,JSON.stringify(value))},
       remove(key){localStorage.removeItem('dp_'+key)}
     };
-    const state={genres:null,homeData:null,searchToken:0,lastDetail:null};
+    const state={genres:null,movieGenres:null,homeData:null,searchToken:0,lastDetail:null,apiCache:new Map()};
     const app=$('#app');
     const profileDefault=()=>({name:'Dorama Lover',bio:'A descobrir histórias, uma de cada vez.',avatar:'',createdAt:new Date().toISOString()});
     const countryByCode=code=>COUNTRIES.find(country=>country.code===code);
@@ -193,20 +270,20 @@
     const ids=key=>store.get(key,[]);
     function currentPage(){return new URLSearchParams(location.search).get('page')||'inicio'}
     function tmdbUrl(path,params={}){const url=new URL(WORKER_URL+'/tmdb'+path);Object.entries(params).forEach(([name,value])=>{if(value!==undefined&&value!==null&&value!=='')url.searchParams.set(name,String(value))});return url}
-    async function api(path,params={}){let response;try{response=await fetch(tmdbUrl(path,params),{headers:{'Accept':'application/json'}})}catch{throw new Error('Não foi possível contactar o serviço do catálogo. Verifica a ligação à internet e tenta novamente.')}let data;try{data=await response.json()}catch{throw new Error('O serviço do catálogo devolveu uma resposta inválida.')}if(!response.ok)throw new Error(data.status_message||data.error||`Erro do serviço do catálogo (${response.status}).`);return data}
+    async function api(path,params={}){const url=tmdbUrl(path,params),key=url.toString(),cached=state.apiCache.get(key);if(cached&&cached.expires>Date.now())return cached.data;let response;try{response=await fetch(url,{headers:{'Accept':'application/json'}})}catch{throw new Error('Não foi possível contactar o Cloudflare Worker do catálogo. Verifica a ligação e a configuração do serviço.')}let data;try{data=await response.json()}catch{throw new Error('O serviço do catálogo devolveu uma resposta inválida.')}if(!response.ok)throw new Error(data.status_message||data.error||`Erro do serviço do catálogo (${response.status}).`);if(state.apiCache.size>=40)state.apiCache.delete(state.apiCache.keys().next().value);state.apiCache.set(key,{data,expires:Date.now()+300000});return data}
     function message(error){return error?.message||'Ocorreu um erro inesperado.'}
     function errorMarkup(error){return `<div class="empty error-box">${esc(message(error))}<div style="margin-top:14px"><a class="btn small" href="?page=definicoes">Ver ligação do catálogo</a></div></div>`}
-    function countryName(item){const code=item.origin_country?.[0]||item.origin_country?.[1]||'';return countryByCode(code)?.name||''}
-    function title(item){return item.name||item.original_name||item.title||item.original_title||'Título desconhecido'}
-    function originalTitle(item){return item.original_name||item.original_title||''}
+    function countryName(item){const code=item.origin_country?.[0]||item.origin_country?.[1]||item.production_countries?.[0]?.iso_3166_1||'';return countryByCode(code)?.name||item.production_countries?.[0]?.name||''}
+    function title(item){return item.name||item.original_name||item.title||item.original_title||item.original_name||item.name||'Título desconhecido'}
+    function originalTitle(item){return item.original_name||item.original_title||item.name||item.title||''}
     function year(item){return (item.first_air_date||item.release_date||'').slice(0,4)||'—'}
-    function card(item){const poster=image(item.poster_path,'w342'),largePoster=image(item.poster_path,'w780');const genres=(item.genre_ids||[]).map(id=>state.genres?.[id]).filter(Boolean).slice(0,1).join('');return `<article class="card"><button type="button" class="poster poster-preview" data-poster-src="${esc(largePoster)}" data-poster-title="${esc(title(item))}" aria-label="Ampliar cartaz de ${esc(title(item))}">${poster?`<img loading="lazy" src="${esc(poster)}" alt="">`:'<div class="poster-placeholder">✧</div>'}<span class="rating-badge">★ ${Number(item.vote_average||0).toFixed(1)}</span></button><a href="?show=${encodeURIComponent(item.id)}" aria-label="Ver ficha de ${esc(title(item))}"><h3 class="card-title">${esc(title(item))}</h3><div class="card-sub">${esc(countryName(item)||year(item))}${genres?` · ${esc(genres)}`:''}</div></a></article>`}
-    function section(name,description,items,href='?page=explorar'){const scoped=(items||[]).filter(item=>item.origin_country?.some(code=>COUNTRIES.some(country=>country.code===code)));return `<section class="section"><div class="section-head"><div><h2>${esc(name)}</h2><p>${esc(description)}</p></div><a class="text-link" href="${href}">Ver tudo →</a></div>${scoped.length?`<div class="grid">${scoped.map(card).join('')}</div>`:'<div class="empty">Ainda não há títulos para mostrar.</div>'}</section>`}
+    function card(item){const type=item.media_type||item._mediaType||(item.title||item.original_title?'movie':'tv'),path=item.poster_path||item.profile_path,poster=image(path,'w342'),largePoster=image(path,'w780'),genres=(item.genre_ids||[]).map(id=>(type==='movie'?state.movieGenres:state.genres)?.[id]).filter(Boolean).slice(0,1).join(''),route=type==='person'?`?person=${encodeURIComponent(item.id)}`:`?show=${encodeURIComponent(item.id)}&type=${type}`;return `<article class="card"><button type="button" class="poster poster-preview" data-poster-src="${esc(largePoster)}" data-poster-title="${esc(title(item))}" aria-label="Ampliar cartaz de ${esc(title(item))}">${poster?`<img loading="lazy" decoding="async" src="${esc(poster)}" alt="">`:'<div class="poster-placeholder">✧</div>'}<span class="rating-badge">★ ${Number(item.vote_average||0).toFixed(1)}</span></button><a href="${route}" aria-label="Ver ficha de ${esc(title(item))}"><h3 class="card-title">${esc(title(item))}</h3><div class="card-sub">${esc(countryName(item)||year(item))}${genres?` · ${esc(genres)}`:''}</div></a></article>`}
+    function section(name,description,items,href='?page=explorar'){const scoped=(items||[]).filter(Boolean),heading=name==='Continuar a assistir'?'Vistos recentemente':name,caption=name==='Continuar a assistir'?'Títulos que consultaste no catálogo neste dispositivo.':description;return `<section class="section shelf reveal"><div class="section-head"><div><h2>${esc(heading)}</h2><p>${esc(caption)}</p></div><a class="text-link" href="${href}">Ver tudo →</a></div>${scoped.length?`<div class="grid">${scoped.map(card).join('')}</div>`:'<div class="empty">Ainda não há títulos disponíveis para esta secção.</div>'}</section>`}
     function updateAvatar(){const p=store.get('profile',profileDefault()),avatar=safeImage(p.avatar);$('#navAvatar').innerHTML=avatar?`<img src="${esc(avatar)}" alt="">`:esc((p.name||'D').slice(0,1).toUpperCase())}
     function markNav(page){document.querySelectorAll('[data-nav]').forEach(link=>link.classList.toggle('active',link.dataset.nav===page))}
     function setRoute(url){history.pushState({},'',url);render()}
-    function track(action,item){const activity=store.get('activity',[]);activity.unshift({action,title:title(item),id:item.id,at:new Date().toISOString()});store.set('activity',activity.slice(0,100))}
-    function saveItem(keyName,item){const list=ids(keyName);const has=list.includes(Number(item.id));store.set(keyName,has?list.filter(id=>id!==Number(item.id)):[...list,Number(item.id)]);const saved=store.get('items',{});saved[item.id]={id:item.id,name:title(item),original_name:originalTitle(item),poster_path:item.poster_path,backdrop_path:item.backdrop_path,first_air_date:item.first_air_date,origin_country:item.origin_country,vote_average:item.vote_average,genre_ids:item.genre_ids||[]};store.set('items',saved);track(has?(keyName==='favs'?'removed_favorite':'removed_completed'):(keyName==='favs'?'added_favorite':'completed'),item);render()}
+    function track(action,item){const activity=store.get('activity',[]);activity.unshift({action,title:title(item),id:item.id,type:item.media_type||item._mediaType||(item.title?'movie':'tv'),at:new Date().toISOString()});store.set('activity',activity.slice(0,100))}
+    function saveItem(keyName,item){const list=ids(keyName);const has=list.includes(Number(item.id));store.set(keyName,has?list.filter(id=>id!==Number(item.id)):[...list,Number(item.id)]);const saved=store.get('items',{});saved[item.id]={id:item.id,name:title(item),original_name:originalTitle(item),media_type:item.media_type||item._mediaType||(item.title?'movie':'tv'),poster_path:item.poster_path,backdrop_path:item.backdrop_path,first_air_date:item.first_air_date,release_date:item.release_date,origin_country:item.origin_country,vote_average:item.vote_average,genre_ids:item.genre_ids||[]};store.set('items',saved);track(has?(keyName==='favs'?'removed_favorite':'removed_completed'):(keyName==='favs'?'added_favorite':'completed'),item);render()}
     async function getGenres(){if(state.genres)return state.genres;const data=await api('/genre/tv/list',{language:'pt-PT'});state.genres=Object.fromEntries((data.genres||[]).map(genre=>[genre.id,genre.name]));return state.genres}
     function countryLinks(){return `<div class="country-tabs">${COUNTRIES.map(c=>`<a href="?page=explorar&country=${c.code}">${c.flag} ${c.name}</a>`).join('')}</div>`}
     async function home(){app.innerHTML='<div class="loading">A descobrir histórias para ti...</div>';try{await getGenres();const [trend,top,recent,...countries]=await Promise.all([api('/trending/tv/week',{language:'pt-PT'}),api('/tv/top_rated',{language:'pt-PT','vote_count.gte':35}),api('/tv/on_the_air',{language:'pt-PT'}),...COUNTRIES.map(c=>api('/discover/tv',{language:'pt-PT',with_origin_country:c.code,sort_by:'popularity.desc','vote_count.gte':2}))]);const curated=(trend.results||[]).filter(item=>item.origin_country?.some(c=>COUNTRIES.some(x=>x.code===c)));const heroItem=curated[0]||countries[0].results?.[0];const heroImg=image(heroItem?.backdrop_path,'w1280');app.innerHTML=`${heroItem?`<section class="hero">${heroImg?`<img class="hero-bg" src="${esc(heroImg)}" alt="">`:''}<div class="hero-content"><div class="eyebrow">O teu próximo universo começa aqui</div><h1>${esc(title(heroItem))}</h1><p>${esc(heroItem.overview||'Descobre histórias inesquecíveis da Coreia do Sul, China, Japão e Tailândia.')}</p><div class="hero-meta">${esc(countryName(heroItem)||'DORAMA+')}${year(heroItem)!=='—'?` · ${esc(year(heroItem))}`:''} · ★ ${Number(heroItem.vote_average||0).toFixed(1)}</div><div class="hero-actions"><a class="btn" href="?show=${heroItem.id}">Conhecer dorama</a><a class="btn secondary" href="?page=explorar">Explorar catálogo</a></div></div></section>`:''}${section('Em destaque','Histórias populares selecionadas para ti.',curated.slice(0,12))}${section('Mais bem classificados','Favoritos do público, com boa avaliação.',(top.results||[]).filter(item=>item.origin_country?.some(c=>COUNTRIES.some(x=>x.code===c))).slice(0,12))}${section('A chegar ao ecrã','Produções atualmente no ar.',(recent.results||[]).filter(item=>item.origin_country?.some(c=>COUNTRIES.some(x=>x.code===c))).slice(0,12))}${COUNTRIES.map((country,index)=>section(`${country.flag} ${country.name}`,`Explora produções da ${country.name}.`,(countries[index].results||[]).slice(0,6),`?page=explorar&country=${country.code}`)).join('')}<div class="notice">Catálogo fornecido pelo TMDB. A disponibilidade e os dados variam conforme a cobertura da API.</div>`}catch(error){app.innerHTML=errorMarkup(error)}}
@@ -293,6 +370,124 @@
     }
     async function render(){updateAvatar();const page=currentPage(),params=new URLSearchParams(location.search),show=params.get('show');markNav(page);$('#mobileNav').classList.remove('open');$('#menuToggle').setAttribute('aria-expanded','false');if(show)return detail(show);if(page==='inicio')return home();if(page==='explorar')return explore();if(page==='pesquisa')return searchPage(params.get('q')||'');if(page==='favoritos'||page==='concluidos')return personalList(page==='favoritos'?'favs':'done');if(page==='perfil')return profile();if(page==='editar-perfil')return editProfile();if(page==='definicoes')return settings();return home()}
     $('#quickSearchForm').onsubmit=event=>{event.preventDefault();const q=$('#quickSearch').value.trim();if(q)setRoute(`?page=pesquisa&q=${encodeURIComponent(q)}`)};$('#menuToggle').onclick=()=>{const nav=$('#mobileNav'),open=nav.classList.toggle('open');$('#menuToggle').setAttribute('aria-expanded',String(open))};document.addEventListener('click',event=>{const preview=event.target.closest('.poster-preview');if(preview){const dialog=$('#posterDialog'),image=$('#posterDialogImage');image.src=preview.dataset.posterSrc;image.alt=`Cartaz de ${preview.dataset.posterTitle}`;$('#posterDialogTitle').textContent=preview.dataset.posterTitle;dialog.showModal();return}if(event.target===$('#posterDialog'))$('#posterDialog').close();const link=event.target.closest('a[href^="?"]');if(!link||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;const destination=new URL(link.href);if(destination.origin!==location.origin)return;event.preventDefault();history.pushState({},'',destination.pathname+destination.search);render();window.scrollTo({top:0,behavior:'auto'})});$('#posterClose').onclick=()=>$('#posterDialog').close();window.addEventListener('popstate',render);window.addEventListener('storage',event=>{if(event.key?.startsWith('dp_')){updateAvatar();render()}});const syncViewport=()=>document.documentElement.style.setProperty('--viewport-height',`${window.visualViewport?.height||window.innerHeight}px`);syncViewport();window.visualViewport?.addEventListener('resize',syncViewport);render();
+    async function getMovieGenres(){if(state.movieGenres)return state.movieGenres;const data=await api('/genre/movie/list',{language:'pt-PT'});state.movieGenres=Object.fromEntries((data.genres||[]).map(genre=>[genre.id,genre.name]));return state.movieGenres}
+    const marked=(items,type)=> (items||[]).map(item=>({...item,media_type:item.media_type||type}));
+    const fulfilled=(settled,index)=>settled[index]?.status==='fulfilled'?settled[index].value:{results:[]};
+    async function home(){
+      app.innerHTML='<div class="loading">A descobrir histórias para ti...</div>';
+      const [genres,movieGenres]=await Promise.allSettled([getGenres(),getMovieGenres()]);
+      const settled=await Promise.allSettled([
+        api('/trending/all/week',{language:'pt-PT'}),
+        api('/discover/tv',{language:'pt-PT',with_genres:'16',with_origin_country:'JP',with_original_language:'ja',sort_by:'popularity.desc','vote_count.gte':5}),
+        api('/movie/popular',{language:'pt-PT',region:'PT'}),
+        api('/discover/tv',{language:'pt-PT',with_origin_country:COUNTRIES.map(c=>c.code).join('|'),sort_by:'popularity.desc','vote_count.gte':5}),
+        api('/tv/on_the_air',{language:'pt-PT'}),
+        api('/movie/top_rated',{language:'pt-PT','vote_count.gte':30}),
+        api('/movie/upcoming',{language:'pt-PT',region:'PT'}),
+        api('/tv/top_rated',{language:'pt-PT','vote_count.gte':30})
+      ]);
+      if(settled.every(result=>result.status==='rejected')){app.innerHTML=errorMarkup(settled[0].reason);return}
+      const trend=fulfilled(settled,0),anime=marked(fulfilled(settled,1).results,'tv'),films=marked(fulfilled(settled,2).results,'movie'),dramas=marked(fulfilled(settled,3).results,'tv'),airing=marked(fulfilled(settled,4).results,'tv'),topFilms=marked(fulfilled(settled,5).results,'movie'),upcoming=marked(fulfilled(settled,6).results,'movie'),topDramas=marked(fulfilled(settled,7).results,'tv');
+      const popular=(trend.results||[]).filter(item=>item.media_type==='movie'||item.media_type==='tv').slice(0,16),heroItem=popular.find(item=>item.backdrop_path)||films[0]||dramas[0],heroImage=image(heroItem?.backdrop_path,'w1280'),history=store.get('history',[]),saved=store.get('items',{});
+      const continueItems=history.map(entry=>saved[entry.id]||entry).slice(0,12);
+      let recommendations=[];
+      const favorite=ids('favs').at(-1),favoriteItem=saved[favorite];
+      if(favoriteItem){try{const type=favoriteItem.media_type==='movie'?'movie':'tv',data=await api(`/${type}/${favorite}/recommendations`,{language:'pt-PT'});recommendations=marked(data.results,type).slice(0,12)}catch{}}
+      const heroType=heroItem?.media_type||'tv';
+      app.innerHTML=`${heroItem?`<section class="hero reveal">${heroImage?`<img class="hero-bg" fetchpriority="high" src="${esc(heroImage)}" alt="">`:''}<div class="hero-content"><div class="eyebrow">DORAMA PLUS · Histórias para sentir</div><h1>${esc(title(heroItem))}</h1><p>${esc(heroItem.overview||'Encontra a próxima história que vai ficar contigo.')}</p><div class="hero-meta">${esc(countryName(heroItem)||'Destaque da semana')}${year(heroItem)!=='—'?` · ${esc(year(heroItem))}`:''} · ★ ${Number(heroItem.vote_average||0).toFixed(1)}</div><div class="hero-actions"><a class="btn" href="?show=${heroItem.id}&type=${heroType}">Ver detalhes</a><a class="btn secondary" href="?page=favoritos">♡ A minha lista</a></div></div></section>`:''}
+        ${section('Popular agora','O que está a conquistar espectadores esta semana.',popular,'?page=explorar')}
+        ${section('Animes em destaque','Animação japonesa popular no TMDB.',anime,'?page=anime')}
+        ${section('Filmes populares','Longas-metragens para a próxima sessão.',films,'?page=filmes')}
+        ${section('Doramas populares','Histórias da Coreia, Japão, China e Tailândia.',dramas,'?page=doramas')}
+        ${continueItems.length?section('Continuar a assistir','O teu histórico fica guardado apenas neste dispositivo.',continueItems,'?page=perfil'):''}
+        ${recommendations.length?section('Recomendações para ti','Sugestões com base no teu favorito mais recente.',recommendations,'?page=explorar'):''}
+        ${section('Mais populares','Séries e filmes mais bem classificados.',[...topDramas,...topFilms].slice(0,18),'?page=explorar')}
+        ${section('Tendências da semana','Os títulos mais comentados neste momento.',popular.slice(0,14),'?page=explorar')}
+        ${section('Novidades e lançamentos','Filmes a chegar às salas.',upcoming,'?page=filmes')}
+        ${section('No ar agora','Séries atualmente em exibição.',airing,'?page=doramas')}
+        <div class="notice">Catálogo e imagens fornecidos pelo TMDB. Listas, perfil e histórico ficam guardados neste dispositivo; não existe sincronização na nuvem.</div>`;
+    }
+    async function catalogPage(kind){
+      const config={
+        anime:{title:'Animes',description:'Animação japonesa, tendências e séries em exibição.',type:'tv',mode:'anime'},
+        filmes:{title:'Filmes',description:'Populares, em cartaz, mais bem classificados e próximos lançamentos.',type:'movie',mode:'movie'},
+        doramas:{title:'Doramas',description:'Séries populares da Coreia do Sul, Japão, China e Tailândia.',type:'tv',mode:'drama'},
+        explorar:{title:'Explorar',description:'Descobre histórias em todos os formatos.',type:'tv',mode:'drama'}
+      }[kind]||{title:'Explorar',description:'Descobre histórias em todos os formatos.',type:'tv',mode:'drama'};
+      app.innerHTML=`<div class="page-title"><h1>${config.title}</h1><p>${config.description}</p></div><div class="filters"><select class="field" id="catalogMode" aria-label="Tipo de catálogo">${(config.mode==='movie'?[['popular','Populares'],['now_playing','Em cartaz'],['top_rated','Mais bem classificados'],['upcoming','Próximos lançamentos']]:[['popular','Populares'],['airing','Em exibição'],['top_rated','Mais bem classificados'],['trending','Tendências']]).map(([value,label])=>`<option value="${value}">${label}</option>`).join('')}</select><select class="field" id="catalogCountry" aria-label="País"><option value="">Todos os países</option>${COUNTRIES.map(country=>`<option value="${country.code}">${country.flag} ${country.name}</option>`).join('')}</select><select class="field" id="catalogGenre" aria-label="Género"><option value="">Todos os géneros</option></select><select class="field" id="catalogSort" aria-label="Ordenar"><option value="popularity.desc">Popularidade</option><option value="vote_average.desc">Classificação</option><option value="first_air_date.desc">Mais recentes</option></select></div><div id="catalogStatus" class="result-status" aria-live="polite"></div><div id="catalogResults" class="grid catalog-grid"></div><div id="pagination"></div>`;
+      const [tvGenres,movieGenres]=await Promise.allSettled([getGenres(),getMovieGenres()]);
+      const genres=config.type==='movie'?(movieGenres.status==='fulfilled'?movieGenres.value:{}):(tvGenres.status==='fulfilled'?tvGenres.value:{});
+      $('#catalogGenre').innerHTML='<option value="">Todos os géneros</option>'+Object.entries(genres||{}).map(([id,name])=>`<option value="${esc(id)}">${esc(name)}</option>`).join('');
+      const params=new URLSearchParams(location.search),prefs=store.get('preferences',{});if(config.mode==='drama')$('#catalogCountry').value=params.get('country')||prefs.country||'';else if(config.mode==='anime')$('#catalogCountry').value='JP';
+      $('#catalogCountry').hidden=config.mode==='anime';$('#catalogMode').value=params.get('mode')||'popular';
+      let page=1,items=[],busy=false;
+      const load=async(reset=false)=>{
+        if(busy)return;busy=true;if(reset){page=1;items=[];$('#catalogResults').innerHTML='<div class="loading">A carregar catálogo...</div>'}
+        try{
+          const mode=$('#catalogMode').value,country=$('#catalogCountry').value,genre=$('#catalogGenre').value,sort=$('#catalogSort').value;
+          let path=config.type==='movie'?`/movie/${['popular','now_playing','top_rated','upcoming'].includes(mode)?mode:'popular'}`:'/discover/tv';
+          const query={language:'pt-PT',page,include_adult:'false'};
+          if(path==='/discover/tv'){
+            query.sort_by=mode==='top_rated'?'vote_average.desc':mode==='airing'?'first_air_date.desc':sort;
+            query['vote_count.gte']=mode==='top_rated'?25:2;
+            if(config.mode==='anime'){query.with_genres=genre?`16,${genre}`:'16';query.with_origin_country='JP';query.with_original_language='ja'}
+            else{if(country)query.with_origin_country=country;else if(config.mode==='drama')query.with_origin_country=COUNTRIES.map(c=>c.code).join('|');if(genre)query.with_genres=genre;if(mode==='airing'){const today=new Date().toISOString().slice(0,10);query['first_air_date.lte']=today;query['first_air_date.gte']=`${Number(today.slice(0,4))-1}-01-01`}}
+          }else if(genre||country){path='/discover/movie';query.with_genres=genre;query.sort_by=sort;if(country)query.with_origin_country=country}
+          else if(mode==='now_playing'||mode==='upcoming')query.region='PT';
+          else if(mode==='top_rated')query['vote_count.gte']=25;
+          if(mode==='trending'&&config.type==='tv'){path='/trending/tv/week';delete query.include_adult}
+          const data=await api(path,query),received=marked(data.results,config.type);
+          const filtered=config.mode==='anime'?received.filter(item=>item.genre_ids?.includes(16)&&(item.origin_country?.includes('JP')||item.original_language==='ja')):config.mode==='drama'?received.filter(item=>!item.origin_country?.length||item.origin_country.some(code=>COUNTRIES.some(country=>country.code===code))):received;
+          items=reset?filtered:[...items,...filtered];$('#catalogResults').innerHTML=items.length?items.map(card).join(''):'<div class="empty">Não foram encontrados títulos com estes filtros. Experimenta outra categoria.</div>';
+          const totalPages=Math.min(Number(data.total_pages||1),500);$('#catalogStatus').textContent=`Página ${data.page||page} de ${totalPages} · ${Number(data.total_results||items.length).toLocaleString('pt-PT')} resultados`;$('#pagination').innerHTML=(data.page||page)<totalPages?paginationControls():'';
+          if($('#loadMore'))$('#loadMore').onclick=()=>{page++;load()};
+        }catch(error){$('#catalogResults').innerHTML=errorMarkup(error);$('#pagination').innerHTML='';$('#catalogStatus').textContent=''}
+        finally{busy=false}
+      };
+      ['catalogMode','catalogCountry','catalogGenre','catalogSort'].forEach(id=>{$(`#${id}`).onchange=()=>load(true)});
+      $('#catalogCountry').onchange=()=>{const country=$('#catalogCountry').value;store.set('preferences',{...store.get('preferences',{}),country});load(true)};
+      await load(true);
+    }
+    async function searchPage(initial=''){
+      app.innerHTML=`<div class="page-title"><h1>Pesquisa</h1><p>Pesquisa filmes, séries, anime e pessoas no catálogo TMDB.</p></div><form class="toolbar" id="searchForm"><input class="field" id="searchQuery" value="${esc(initial)}" placeholder="Título original, internacional ou pessoa..." aria-label="Pesquisar catálogo"><button class="btn">Pesquisar</button></form><div class="filters"><select class="field" id="searchType" aria-label="Filtrar resultados"><option value="all">Tudo</option><option value="tv">Séries e doramas</option><option value="movie">Filmes</option><option value="anime">Anime</option><option value="person">Pessoas</option></select></div><div id="searchStatus" class="result-status" aria-live="polite"></div><div id="searchResults" class="grid"></div>`;
+      let request=0;
+      const run=async()=>{const query=$('#searchQuery').value.trim(),filter=$('#searchType').value;if(!query){$('#searchStatus').textContent='Escreve um título ou nome para começar.';$('#searchResults').innerHTML='';return}const current=++request;$('#searchStatus').textContent='A pesquisar no TMDB...';$('#searchResults').innerHTML='<div class="loading">A procurar resultados…</div>';
+        try{const data=await api('/search/multi',{query,language:'pt-PT',include_adult:'false',page:1});if(current!==request)return;let results=(data.results||[]).filter(item=>['movie','tv','person'].includes(item.media_type));if(filter!=='all')results=results.filter(item=>filter==='anime'?['movie','tv'].includes(item.media_type)&&item.genre_ids?.includes(16)&&(item.origin_country?.includes('JP')||item.original_language==='ja'):item.media_type===filter);if(filter==='anime')results=results.filter(item=>item.media_type!=='person');await Promise.allSettled([getGenres(),getMovieGenres()]);results=results.map(item=>({...item,_mediaType:item.media_type}));$('#searchResults').innerHTML=results.length?results.map(card).join(''):'<div class="empty">Não encontrámos resultados para esta pesquisa e filtro.</div>';$('#searchStatus').textContent=`${results.length} resultado${results.length===1?'':'s'} · TMDB`;
+        }catch(error){if(current!==request)return;$('#searchResults').innerHTML=errorMarkup(error);$('#searchStatus').textContent=''}
+      };
+      $('#searchForm').onsubmit=event=>{event.preventDefault();run()};$('#searchType').onchange=()=>{if($('#searchQuery').value.trim())run()};if(initial)run();
+    }
+    async function detail(id,type='tv'){
+      type=type==='movie'?'movie':'tv';app.innerHTML='<div class="loading">A carregar a ficha…</div>';
+      try{
+        const [item]=await Promise.all([api(`/${type}/${encodeURIComponent(id)}`,{language:'pt-PT',append_to_response:'credits,recommendations,videos'}),getGenres().catch(()=>null),getMovieGenres().catch(()=>null)]).then(values=>[values[0]]);
+        const record={id:item.id,name:title(item),original_name:originalTitle(item),media_type:type,poster_path:item.poster_path,backdrop_path:item.backdrop_path,first_air_date:item.first_air_date,release_date:item.release_date,origin_country:item.origin_country,vote_average:item.vote_average,genre_ids:(item.genres||[]).map(genre=>genre.id)};
+        const history=store.get('history',[]).filter(entry=>!(Number(entry.id)===Number(id)&&entry.media_type===type));history.unshift(record);store.set('history',history.slice(0,30));track('viewed',{...item,media_type:type});
+        const fav=ids('favs').includes(Number(id)),done=ids('done').includes(Number(id)),rating=store.get('ratings',{})[`${type}_${id}`]||store.get('ratings',{})[id]||0,backdrop=image(item.backdrop_path,'w1280'),poster=image(item.poster_path,'w500'),cast=(item.credits?.cast||[]).slice(0,14),seasons=type==='tv'?(item.seasons||[]).filter(season=>season.season_number>0):[],trailers=(item.videos?.results||[]).filter(video=>video.site==='YouTube'&&video.type==='Trailer'),trailer=trailers.find(video=>video.official)||trailers[0],genres=(item.genres||[]).map(genre=>`<span class="pill">${esc(genre.name)}</span>`).join(''),countries=(item.origin_country||item.production_countries?.map(country=>country.iso_3166_1)||[]).map(code=>countryByCode(code)?.name||code).join(', ');
+        const facts=[countries,year(item),item.status,Number(item.vote_average||0)?`★ ${Number(item.vote_average).toFixed(1)} TMDB`:null,type==='tv'&&item.number_of_seasons?`${item.number_of_seasons} temporadas · ${item.number_of_episodes||0} episódios`:null].filter(Boolean);
+        const recommendations=marked(item.recommendations?.results||[],type);
+        app.innerHTML=`<article class="detail reveal"><div>${poster?`<img class="detail-poster" loading="eager" src="${esc(poster)}" alt="Cartaz de ${esc(title(item))}">`:'<div class="poster-placeholder">✧</div>'}</div><div>${backdrop?`<div class="detail-backdrop"><img loading="lazy" src="${esc(backdrop)}" alt=""></div>`:''}<div class="eyebrow">${type==='movie'?'Filme':'Série'} · Ficha completa</div><h1>${esc(title(item))}</h1><div class="detail-alt">${esc(originalTitle(item))}${item.original_language?` · ${esc(item.original_language.toUpperCase())}`:''}</div><div class="pills">${genres}</div><div class="detail-facts">${facts.map(fact=>`<span>${esc(fact)}</span>`).join('')}</div><p class="detail-copy">${esc(item.overview||'Ainda não há sinopse disponível para esta produção.')}</p><div class="actions"><button class="btn" id="favoriteBtn">${fav?'♥ Nos favoritos':'♡ Adicionar à lista'}</button><button class="btn secondary" id="completedBtn">${done?'✓ Concluído':'Marcar como concluído'}</button>${trailer?`<a class="btn outline" href="https://www.youtube.com/watch?v=${encodeURIComponent(trailer.key)}" target="_blank" rel="noopener noreferrer">▶ Ver trailer</a>`:''}</div><h2>A tua avaliação</h2><div class="rating-input" id="ratingInput" role="group" aria-label="Avalia de uma a cinco estrelas">${[1,2,3,4,5].map(number=>`<button type="button" data-rating="${number}" aria-label="${number} estrelas">${number<=rating?'★':'☆'}</button>`).join('')}</div>${seasons.length?`<h2>Temporadas e episódios</h2><div class="season-list">${seasons.map(season=>`<div class="panel season-card">${season.poster_path?`<img loading="lazy" src="${esc(image(season.poster_path,'w185'))}" alt="">`:''}<strong>${esc(season.name)}</strong><span class="muted">${Number(season.episode_count||0)} episódios</span></div>`).join('')}</div>`:''}${cast.length?`<h2>Elenco principal</h2><div class="cast-list">${cast.map(person=>`<div class="cast-person">${person.profile_path?`<img loading="lazy" src="${esc(image(person.profile_path,'w185'))}" alt="">`:'<div class="poster-placeholder" style="height:132px;border-radius:13px">✧</div>'}<strong>${esc(person.name)}</strong><span>${esc(person.character||'')}</span></div>`).join('')}</div>`:''}${recommendations.length?section('Títulos semelhantes e recomendações','Mais histórias para descobrir.',recommendations.slice(0,12)):''}</div></article>`;
+        $('#favoriteBtn').onclick=()=>saveItem('favs',{...item,media_type:type});$('#completedBtn').onclick=()=>saveItem('done',{...item,media_type:type});$('#ratingInput').onclick=event=>{const number=Number(event.target.dataset.rating);if(!number)return;const ratings=store.get('ratings',{}),key=`${type}_${id}`;if(number===ratings[key])delete ratings[key];else ratings[key]=number;store.set('ratings',ratings);track('rated',{...item,media_type:type});detail(id,type)};
+      }catch(error){app.innerHTML=errorMarkup(error)}
+    }
+    function profile(){
+      const person={...profileDefault(),...store.get('profile',{})},avatar=safeImage(person.avatar),ratings=store.get('ratings',{}),activity=store.get('activity',[]),history=store.get('history',[]);
+      app.innerHTML=`<div class="page-title"><h1>O meu perfil</h1><p>O teu espaço pessoal no DORAMA+.</p></div><section class="profile-card"><div class="avatar-large">${avatar?`<img src="${esc(avatar)}" alt="Avatar de ${esc(person.name)}">`:esc((person.name||'D').slice(0,1).toUpperCase())}</div><div><h2>${esc(person.name)}</h2><p class="muted">${esc(person.bio||'Sem biografia.')}</p><div class="stats"><div><strong>${ids('favs').length}</strong><span>Favoritos</span></div><div><strong>${ids('done').length}</strong><span>Concluídos</span></div><div><strong>${Object.keys(ratings).length}</strong><span>Avaliações</span></div><div><strong>${history.length}</strong><span>Histórico</span></div></div><p class="muted">Neste dispositivo desde ${new Date(person.createdAt||Date.now()).toLocaleDateString('pt-PT')}</p><div class="form-actions"><a class="btn secondary small" href="?page=editar-perfil">Editar perfil</a><a class="btn outline small" href="?page=favoritos">Favoritos</a><a class="btn outline small" href="?page=concluidos">Concluídos</a><a class="btn outline small" href="?page=definicoes">Definições</a></div></div></section>${history.length?section('Continuar a assistir','Retoma um título que abriste recentemente.',history.slice(0,12),'?page=inicio'):''}<section class="section"><div class="section-head"><h2>Atividade recente</h2></div><div class="panel">${activity.length?activity.slice(0,12).map(entry=>`<div class="activity">${esc(activityText(entry.action))} <a class="text-link" href="?show=${encodeURIComponent(entry.id)}&type=${encodeURIComponent(entry.type||'tv')}">${esc(entry.title)}</a><span style="float:right">${new Date(entry.at).toLocaleDateString('pt-PT')}</span></div>`).join(''):'<div class="muted">A tua atividade aparecerá aqui.</div>'}</div></section><p class="notice">Perfil, listas, avaliações e histórico ficam guardados apenas neste navegador. Não existe conta online nem sincronização.</p>`;
+    }
+    function settings(){
+      const preferences=store.get('preferences',{});
+      app.innerHTML=`<div class="page-title"><h1>Definições</h1><p>Preferências e gestão dos teus dados locais.</p></div><div class="panel formbox"><h2 style="margin:0">Ligação segura ao TMDB</h2><p class="muted">O catálogo usa o Cloudflare Worker. A chave TMDB não está no frontend.</p><p><strong>${esc(WORKER_URL)}</strong></p></div><form class="panel formbox" id="preferencesForm" style="margin-top:18px"><h2 style="margin:0">Preferências</h2><label>País predefinido<select class="field" name="country"><option value="">Todos os países</option>${COUNTRIES.map(country=>`<option value="${country.code}" ${preferences.country===country.code?'selected':''}>${country.name}</option>`).join('')}</select></label><label>Ordenação<select class="field" name="sort"><option value="popularity.desc">Mais populares</option><option value="vote_average.desc" ${preferences.sort==='vote_average.desc'?'selected':''}>Melhor classificados</option><option value="first_air_date.desc" ${preferences.sort==='first_air_date.desc'?'selected':''}>Mais recentes</option></select></label><button class="btn secondary">Guardar preferências</button><p id="preferencesStatus" class="muted" aria-live="polite"></p></form><section class="panel formbox" style="margin-top:18px"><h2 style="margin:0">Os teus dados</h2><p class="muted">Os dados são mantidos neste dispositivo.</p><div class="form-actions"><button class="btn secondary" id="exportData" type="button">Exportar os meus dados</button><button class="btn outline" id="importButton" type="button">Importar cópia</button><input id="importFile" type="file" accept="application/json" hidden><button class="btn danger" id="clearData" type="button">Apagar todos os dados locais</button></div><p id="dataStatus" class="muted" aria-live="polite"></p></section>`;
+      $('#preferencesForm').onsubmit=event=>{event.preventDefault();const form=new FormData(event.currentTarget);store.set('preferences',{country:String(form.get('country')),sort:String(form.get('sort'))});$('#preferencesStatus').textContent='Preferências guardadas neste navegador.'};
+      $('#exportData').onclick=()=>{const fields=['profile','favs','done','ratings','activity','history','items','preferences'],data={version:2};fields.forEach(key=>data[key]=store.get(key,key==='profile'?profileDefault():key==='activity'||key==='history'||key==='favs'||key==='done'?[]:{}));const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download='doramaplus-dados.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+      $('#importButton').onclick=()=>$('#importFile').click();
+      $('#importFile').onchange=async event=>{const file=event.target.files?.[0];if(!file)return;try{const data=JSON.parse(await file.text());for(const key of ['profile','favs','done','ratings','activity','history','items','preferences'])if(data[key]!==undefined)store.set(key,data[key]);$('#dataStatus').textContent='Cópia importada com sucesso.';updateAvatar()}catch{$('#dataStatus').textContent='Não foi possível importar: o ficheiro não é um JSON válido.'}};
+      $('#clearData').onclick=()=>{if(!confirm('Apagar perfil, listas, avaliações e histórico deste navegador? Esta ação não pode ser desfeita.'))return;['profile','favs','done','ratings','activity','history','items','preferences'].forEach(store.remove);setRoute('?page=inicio')};
+    }
+    async function personDetail(id){app.innerHTML='<div class="loading">A carregar pessoa…</div>';try{const person=await api(`/person/${encodeURIComponent(id)}`,{language:'pt-PT',append_to_response:'combined_credits'}),credits=(person.combined_credits?.cast||[]).filter(item=>item.poster_path).sort((a,b)=>(b.popularity||0)-(a.popularity||0)).slice(0,18).map(item=>({...item,media_type:item.media_type}));app.innerHTML=`<div class="page-title"><h1>${esc(person.name)}</h1><p>${esc(person.known_for_department||'Pessoa')}</p></div><section class="profile-card">${person.profile_path?`<img class="avatar-large" loading="lazy" src="${esc(image(person.profile_path,'w342'))}" alt="">`:''}<div><h2>${esc(person.name)}</h2><p class="muted">${esc(person.place_of_birth||'')}</p><p class="detail-copy">${esc(person.biography||'Ainda não há biografia disponível.')}</p></div></section>${credits.length?section('Filmografia','Filmes e séries em que participou.',credits):'<div class="empty">Não há títulos associados disponíveis.</div>'}`}catch(error){app.innerHTML=errorMarkup(error)}}
+    async function render(){
+      updateAvatar();const page=currentPage(),params=new URLSearchParams(location.search),show=params.get('show'),person=params.get('person');markNav(show?'':page);if(person)return personDetail(person);if(show)return detail(show,params.get('type')||'tv');if(page==='inicio')return home();if(['anime','filmes','doramas','explorar'].includes(page))return catalogPage(page);if(page==='pesquisa')return searchPage(params.get('q')||'');if(page==='favoritos'||page==='concluidos')return personalList(page==='favoritos'?'favs':'done');if(page==='perfil')return profile();if(page==='editar-perfil')return editProfile();if(page==='definicoes')return settings();return home();
+    }
+    document.addEventListener('error',event=>{const img=event.target;if(!(img instanceof HTMLImageElement))return;if(img.classList.contains('hero-bg')){img.remove();return}const fallback=document.createElement('div');fallback.className='media-placeholder';fallback.textContent='✧';if(img.closest('.poster'))fallback.className='poster-placeholder';else if(img.closest('.cast-person')){fallback.style.height='132px';fallback.style.borderRadius='13px'}else if(img.closest('.detail-backdrop'))fallback.className='detail-backdrop media-placeholder';else if(img.classList.contains('detail-poster'))fallback.className='detail-poster media-placeholder';else if(img.closest('.avatar-large')){fallback.className='avatar-large';fallback.textContent='D'}img.replaceWith(fallback)},true);
   })();
   </script>
 </body>

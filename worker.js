@@ -1,11 +1,23 @@
 const TMDB_BASE = 'https://api.themoviedb.org/3';
 const ALLOWED_PATHS = new Set([
+  '/genre/movie/list',
   '/genre/tv/list',
+  '/trending/all/week',
+  '/trending/movie/week',
   '/trending/tv/week',
+  '/movie/popular',
+  '/movie/now_playing',
+  '/movie/top_rated',
+  '/movie/upcoming',
   '/tv/top_rated',
   '/tv/on_the_air',
+  '/tv/airing_today',
   '/discover/tv',
+  '/discover/movie',
   '/search/tv',
+  '/search/movie',
+  '/search/person',
+  '/search/multi',
 ]);
 
 function corsHeaders(origin) {
@@ -47,7 +59,7 @@ export default {
     }
 
     const tmdbPath = url.pathname.slice(prefix.length);
-    const detailMatch = /^\/tv\/\d+$/.test(tmdbPath);
+    const detailMatch = /^\/(?:tv|movie|person)\/\d+(?:\/(?:recommendations|similar))?$/.test(tmdbPath);
     if (!ALLOWED_PATHS.has(tmdbPath) && !detailMatch) {
       return new Response(JSON.stringify({ error: 'TMDB path not allowed' }), {
         status: 403,
@@ -84,7 +96,7 @@ export default {
     const body = await response.text();
     return new Response(body, {
       status: response.status,
-      headers: { ...headers, 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=300' },
+      headers: { ...headers, 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=300', Vary: 'Origin' },
     });
   },
 };
